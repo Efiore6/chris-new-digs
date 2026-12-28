@@ -293,6 +293,21 @@ html.immersive,html.immersive body{overflow:hidden}
 .factsec .tb-facts div,.factsec .tb-facts div:nth-child(odd){border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:0 -1px -1px 0}
 .factsec{overflow:hidden}
 @media (max-width:960px){.factsec .tb-facts{grid-template-columns:1fr 1fr}.tb:not(.open) .tb-facts{display:grid}}
+/* closing section */
+.next{background:#13212a;color:#f3f0e9;border-top:3px solid #ec8740;padding-block:clamp(44px,6vw,84px) calc(clamp(44px,6vw,84px) + env(safe-area-inset-bottom,0px))}
+.next-in{max-width:1240px;margin:0 auto;padding-inline:24px}
+.next h2{font-size:clamp(38px,6vw,68px);font-weight:800;font-stretch:120%;line-height:1;margin:0 0 30px}
+.next ol{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 44px}
+.next li{counter-increment:n;display:grid;gap:10px;align-content:start}
+.next li::before{content:counter(n);font-family:var(--display);font-stretch:120%;font-weight:800;font-size:76px;line-height:.9;color:#ffb07a}
+.next h3{font-size:25px;font-weight:750;font-stretch:108%;margin-bottom:8px}
+.next p{font-size:18px;line-height:1.5;color:rgba(243,240,233,.86)}
+.next-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.next-links a{font-family:var(--display);font-size:15px;font-weight:650;padding:10px 16px;border-radius:999px;border:1px solid #ffb07a;color:#ffb07a;text-decoration:none}
+.next-links a.hot{background:#ec8740;border-color:#ec8740;color:#1b0f06}
+.next .next-end{font-family:var(--display);font-stretch:116%;font-weight:800;font-size:clamp(30px,5vw,58px);line-height:1.05;color:#f3f0e9;margin:clamp(36px,5vw,60px) 0 22px;text-wrap:balance}
+.next .chip.wave{font-size:17px;padding:12px 22px}
+@media (max-width:860px){.next ol{grid-template-columns:minmax(0,1fr)}.next li{grid-template-columns:52px minmax(0,1fr)}.next li::before{font-size:54px}.next-in{padding-inline:16px}}
 /* wave button: the one loud chip in the row */
 .chip.wave{display:inline-flex;align-items:center;gap:8px;background:#0f8f7e;border:2px solid #0f8f7e;color:#fff;font-weight:700;font-size:15px;padding:5px 15px 5px 6px;box-shadow:0 0 0 4px rgba(15,143,126,.22)}
 .chip.wave:hover{border-color:#fff}
@@ -512,6 +527,20 @@ html.immersive,html.immersive body{overflow:hidden}
     </ul>
   </section>
 </div>
+<section class="next" id="next" aria-labelledby="nextH">
+  <div class="next-in">
+    <h2 id="nextH">Next steps</h2>
+    <ol>
+      <li><div><h3>Go see 2713</h3><p>It's the same floor plan two floors down, listed as available now. Ask leasing to let you stand on the terrace around sunset. Then picture it two floors higher.</p>
+        <p class="next-links"><a class="hot" href="tel:+17273824010">Call leasing: 727-382-4010</a><a href="https://3rdand3rdapartments.com/contact/" target="_blank" rel="noopener">Book a tour ↗</a></p></div></li>
+      <li><div><h3>Lock down 2913</h3><p>It opens January 18, and there's only one of it. Ask about move-in specials, get the date in writing, and put your name on it.</p></div></li>
+      <li><div><h3>Start the best chapter yet</h3><p>Young, dumb, having fun and, most importantly, above everybody else. Sunsets off the terrace, football on the big screen, and your favorite neighbors one wave away.</p></div></li>
+    </ol>
+    <p class="next-end">Welcome to the high floor.</p>
+    <button type="button" class="chip wave" id="nextWave">Wave to Eric &amp; Penelope</button>
+  </div>
+</section>
+
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -2712,6 +2741,7 @@ function setRate(q) {
   try { localStorage.setItem('u2913-rate-v2', rate); } catch (e) { }
 }
 $('rateIn').addEventListener('input', e => setRate(+e.target.value)); $('rateDn').addEventListener('click', () => setRate(rate - 1)); $('rateUp').addEventListener('click', () => setRate(rate + 1)); setRate(rate);
+$('nextWave').addEventListener('click', () => { if (unitId === '2913') setPos('wave', true); $('viewer').scrollIntoView({ block: 'start' }); });
 $('netWhy').addEventListener('click', () => { const m = $('netMath'), on = m.hidden; m.hidden = !on; $('netWhy').setAttribute('aria-expanded', String(on)); $('netWhy').textContent = on ? 'Hide the math ▴' : 'See the math ▾'; });
 $('netReset').addEventListener('click', () => { setRate(34); $('netWhy').click(); });
 
